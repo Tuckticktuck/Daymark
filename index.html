@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#16845b">
 <title>Daymark — Make today count.</title>
 <style>
@@ -14,7 +14,9 @@
 
 /* Daymark polish: softer motion, tactile controls, and crisp line icons */
 :root{--ease:cubic-bezier(.2,.75,.25,1)}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;min-height:100%;background:var(--bg)}
+body{min-height:100dvh;background:var(--bg)}
+.app{min-height:100dvh}
 body{transition:background-color .28s var(--ease),color .28s var(--ease)}
 button,.card,.sidebar,.mobile-nav,.field input,.field select,.field textarea{transition:background-color .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease),box-shadow .22s var(--ease),transform .22s var(--ease)}
 .card{border-radius:19px;box-shadow:0 2px 8px #102f1b06,0 14px 36px #102f1b08;animation:rise .42s var(--ease) both}
@@ -178,7 +180,7 @@ function allToday(){return [...state.chores.filter(c=>c.repeat==='daily'||c.repe
 function streak(){const days=new Set(state.logs.map(x=>x.date));let n=0,d=new Date();while(days.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
 function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({overview:'Overview',fitness:'Fitness',chores:'Chores',habits:'Habits',spiritual:'Spiritual',calendar:'Calendar',statistics:'Statistics',habits:'Habits',settings:'Settings'})[p];render()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
-function render(){document.documentElement.dataset.theme=state.theme;$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('sideDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});$('todayDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});$('themeText').textContent=state.theme==='dark'?'Light mode':'Dark mode';$('themeIcon').innerHTML=state.theme==='dark'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+function render(){document.documentElement.dataset.theme=state.theme;const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=state.theme==='dark'?'#101713':'#f4f7f5';$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('sideDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});$('todayDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});$('themeText').textContent=state.theme==='dark'?'Light mode':'Dark mode';$('themeIcon').innerHTML=state.theme==='dark'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
 const l=level,base=levelBase(l),next=levelNext(l);$('totalXp').textContent=state.xp+' XP';$('levelName').textContent='Level '+l+' · '+(['','Beginner','Steady','Committed','Consistent','Focused','Dedicated','Resilient','Grounded'][Math.min(l,8)]||'Growing');$('xpText').textContent=(state.xp-base)+' / '+(next-base)+' XP';$('xpProgress').style.width=Math.min(100,(state.xp-base)/(next-base)*100)+'%';$('streak').textContent=streak()+' days';$('workoutCount').textContent=state.logs.filter(x=>x.category==='fitness').length;
 const cats=['fitness','chores','spiritual'];const counts=cats.map(c=>({c,n:state.logs.filter(x=>x.date===today()&&x.category===c).length+(c==='chores'?state.chores.filter(x=>x.doneDate===today()).length:0)}));const logged=state.logs.filter(x=>x.date===today()).length;const due=state.chores.filter(x=>x.repeat==='daily'||x.repeat==='weekly'||x.repeat==='once').length+state.habits.length;const doneChores=state.chores.filter(x=>x.doneDate===today()).length;const doneHabits=state.habits.filter(h=>habitDone(h)).length;const total=logged+due;const completed=logged+doneChores+doneHabits;$('todayPct').textContent=(total?Math.round(completed/total*100):0)+'%';$('todayCount').textContent=completed+' of '+total+' activities complete';
 $('categoryProgress').innerHTML=cats.map(c=>{let n=state.logs.filter(x=>x.date===today()&&x.category===c).length+(c==='chores'?state.chores.filter(x=>x.doneDate===today()).length:0);return '<div class="category"><div class="cat-icon">'+icon(c)+'</div><div class="cat-main"><strong>'+categoryLabel(c)+'</strong><small>'+n+' recorded today</small><div class="progress" style="margin-top:6px"><i style="width:'+(n?100:0)+'%"></i></div></div><span class="cat-pct">'+(n?'Done':'—')+'</span></div>'}).join('');
