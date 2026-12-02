@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16845b">
+<title>Daymark — Make today count.</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7f5;--panel:#fff;--panel2:#edf3ef;--text:#17231d;--muted:#718078;--line:#e1e9e3;--green:#16845b;--green2:#dff3e8;--shadow:0 8px 28px #163c2510}
+[data-theme=dark]{color-scheme:dark;--bg:#101713;--panel:#18221c;--panel2:#202d25;--text:#edf5ef;--muted:#9aaa9f;--line:#2c3a31;--green:#55c58d;--green2:#1e3a2c;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:236px;padding:26px 16px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:3}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}.mark{width:34px;height:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:inset 0 -3px #0002}.brand strong{font-size:19px;letter-spacing:-.6px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:-3px}.nav-label{font-size:10px;letter-spacing:1.3px;font-weight:800;color:var(--muted);padding:8px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);padding:11px 12px;text-align:left;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button:hover,.nav button.active{background:var(--green2);color:var(--green)}.nav .ico{width:19px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:12px 10px;color:var(--muted);font-size:12px}.main{margin-left:236px;padding:34px clamp(20px,4vw,58px);max-width:1500px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--green);font-weight:800}.topbar h1{font-size:30px;letter-spacing:-1.1px;margin:3px 0 0}.top-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 13px;font-weight:650}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn:hover{filter:brightness(.97)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);min-width:0}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:27px;font-weight:800;letter-spacing:-1px;margin:7px 0 0}.stat-sub{font-size:11px;color:var(--muted)}.layout{grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.section-head h2{font-size:16px;margin:0;letter-spacing:-.3px}.section-head span{font-size:12px;color:var(--muted)}.progress{height:8px;border-radius:20px;background:var(--panel2);overflow:hidden}.progress i{display:block;height:100%;background:var(--green);border-radius:20px;transition:width .25s}.category{display:flex;align-items:center;gap:12px;margin:16px 0}.cat-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--panel2);border-radius:11px;font-size:18px}.cat-main{flex:1;min-width:0}.cat-main strong{display:block;font-size:13px}.cat-main small{color:var(--muted);font-size:11px}.cat-pct{font-size:12px;color:var(--muted);font-weight:700}.task{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.check{width:20px;height:20px;border:1.5px solid var(--line);border-radius:6px;background:transparent;flex:none;color:white}.check.done{background:var(--green);border-color:var(--green)}.task-copy{flex:1;min-width:0}.task-copy strong{display:block;font-size:13px}.task-copy small{color:var(--muted);font-size:11px}.task.completed .task-copy strong{text-decoration:line-through;color:var(--muted)}.pill{font-size:10px;font-weight:750;padding:4px 8px;border-radius:30px;background:var(--green2);color:var(--green)}.empty{color:var(--muted);font-size:13px;padding:20px 0;text-align:center}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 8px;color:var(--text);font-weight:650;font-size:12px}.quick button b{display:block;font-size:20px;margin-bottom:4px}.xpbar{margin-top:13px}.xp-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:7px}.page{display:none}.page.active{display:block}.panel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-card{max-width:720px}.form{display:grid;gap:13px}.field{display:grid;gap:5px}.field label{font-size:12px;font-weight:700;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:10px 11px;border-radius:9px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item-list{margin-top:12px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:9px}.muted{color:var(--muted)}.achievement{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border:0}.achievement-icon{width:38px;height:38px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:18px}.achievement small{display:block;color:var(--muted)}.mobile-nav{display:none}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:13px;z-index:9;box-shadow:var(--shadow)}.hidden{display:none!important}.pixel{display:inline-block;width:5px;height:5px;background:var(--green);margin-left:2px;vertical-align:middle}
+@media(max-width:900px){.sidebar{width:205px}.main{margin-left:205px;padding:28px 22px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
+@media(max-width:620px){.sidebar{display:none}.main{margin:0;padding:22px 16px 94px}.topbar{align-items:flex-start}.topbar h1{font-size:25px}.top-actions .btn:not(.primary){display:none}.stats{gap:10px}.card{padding:15px;border-radius:14px}.stat-value{font-size:23px}.panel-grid{grid-template-columns:1fr}.mobile-nav{display:grid;position:fixed;bottom:0;left:0;right:0;grid-template-columns:repeat(6,1fr);background:var(--panel);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:5}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:9px;padding:5px 0;display:grid;justify-items:center;gap:2px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--green)}.form-row{grid-template-columns:1fr}.quick{gap:6px}.quick button{font-size:11px;padding:11px 4px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<aside class="sidebar">
+ <div class="brand"><div class="mark">D</div><div><strong>daymark<span class="pixel"></span></strong><small>Make today count.</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav" id="sideNav">
+  <button class="active" data-page="overview"><span class="ico">◫</span>Overview</button>
+  <button data-page="fitness"><span class="ico">↗</span>Fitness</button>
+  <button data-page="chores"><span class="ico">✓</span>Chores</button>
+  <button data-page="spiritual"><span class="ico">✧</span>Spiritual</button>
+  <button data-page="calendar"><span class="ico">▦</span>Calendar</button>
+  <button data-page="statistics"><span class="ico">▥</span>Statistics</button>
+ </nav>
+ <div class="side-bottom">Your progress, at your pace.<br><span id="sideDate"></span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow" id="dateLabel">YOUR DAY</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><button class="btn" id="themeBtn" aria-label="Toggle theme">◐ Theme</button><button class="btn primary" id="quickAdd">＋ Add activity</button></div></header>
+<section class="page active" id="page-overview">
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">Today's progress</div><div class="stat-value" id="todayPct">0%</div><div class="stat-sub" id="todayCount">0 of 0 activities complete</div></div>
+  <div class="card"><div class="stat-label">Total experience</div><div class="stat-value" id="totalXp">0 XP</div><div class="stat-sub" id="levelName">Level 1 · Beginner</div></div>
+  <div class="card"><div class="stat-label">Current streak</div><div class="stat-value" id="streak">0 days</div><div class="stat-sub">Days with completed activities</div></div>
+  <div class="card"><div class="stat-label">Workouts logged</div><div class="stat-value" id="workoutCount">0</div><div class="stat-sub">All-time fitness sessions</div></div>
+ </div>
+ <div class="grid layout">
+  <div class="grid">
+   <div class="card"><div class="section-head"><h2>Today's focus</h2><span id="todayDate"></span></div><div id="categoryProgress"></div><div class="xpbar"><div class="xp-line"><span>Level progress</span><span id="xpText">0 / 100 XP</span></div><div class="progress"><i id="xpProgress" style="width:0%"></i></div></div></div>
+   <div class="card"><div class="section-head"><h2>Today's activities</h2><span id="activitySummary"></span></div><div id="todayTasks"></div></div>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="section-head"><h2>Quick add</h2><span>Log something</span></div><div class="quick"><button data-add="fitness"><b>↗</b>Workout</button><button data-add="chores"><b>✓</b>Chore</button><button data-add="spiritual"><b>✧</b>Prayer</button></div></div>
+   <div class="card"><div class="section-head"><h2>Daily reflection</h2><span>Just for you</span></div><div class="field"><textarea id="reflection" rows="4" placeholder="What went well today? What would you like to carry forward?"></textarea></div><button class="btn primary" style="margin-top:10px" id="saveReflection">Save reflection</button></div>
+   <div class="card"><div class="section-head"><h2>Milestones</h2><span>Keep showing up</span></div><div id="milestones"></div></div>
+  </div>
+ </div>
+</section>
+<section class="page" id="page-fitness">
+ <div class="grid layout"><div class="card"><div class="section-head"><h2>Log a workout</h2><span>Fitness</span></div><form class="form" id="workoutForm">
+  <div class="field"><label>Activity</label><input name="name" placeholder="e.g. Strength training, running" required></div>
+  <div class="form-row"><div class="field"><label>Date</label><input name="date" type="date" required></div><div class="field"><label>Duration (minutes)</label><input name="duration" type="number" min="1" placeholder="30"></div></div>
+  <div class="field"><label>Notes (optional)</label><textarea name="notes" rows="2" placeholder="Exercises, sets, reps, or how it went"></textarea></div>
+  <button class="btn primary">Save workout · +25 XP</button>
+ </form></div><div class="card"><div class="section-head"><h2>Fitness summary</h2></div><div class="stat-value" id="fitnessSessions">0</div><div class="stat-sub">Sessions logged</div><div style="height:15px"></div><div class="stat-value" id="fitnessMinutes">0 min</div><div class="stat-sub">Total recorded duration</div></div></div>
+ <div class="card" style="margin-top:16px"><div class="section-head"><h2>Workout history</h2><span>Most recent first</span></div><div id="workoutHistory"></div></div>
+</section>
+<section class="page" id="page-chores">
+ <div class="grid layout"><div class="card"><div class="section-head"><h2>Create a chore</h2><span>Responsibilities</span></div><form class="form" id="choreForm">
+ <div class="field"><label>Chore name</label><input name="name" placeholder="e.g. Tidy bedroom" required></div>
+ <div class="form-row"><div class="field"><label>Repeat</label><select name="repeat"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="once">One time</option></select></div><div class="field"><label>Priority</label><select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></div></div>
+ <button class="btn primary">Add chore · +10 XP on completion</button></form></div>
+ <div class="card"><div class="section-head"><h2>Chore overview</h2></div><div class="stat-value" id="choreDone">0</div><div class="stat-sub">Completed today</div><p class="muted" style="font-size:12px">Check off chores as you finish them. Daily and weekly tasks return on their next scheduled day.</p></div></div>
+ <div class="card" style="margin-top:16px"><div class="section-head"><h2>Your chores</h2><span id="choreSummary"></span></div><div id="choreList"></div></div>
+</section>
+<section class="page" id="page-spiritual">
+ <div class="grid layout"><div class="card"><div class="section-head"><h2>Log a spiritual practice</h2><span>Faith & reflection</span></div><form class="form" id="spiritualForm">
+ <div class="field"><label>Practice</label><select name="name"><option>Prayer</option><option>Scripture reading</option><option>Rosary</option><option>Mass</option><option>Examination of conscience</option><option>Adoration</option><option>Devotional reading</option><option>Personal reflection</option><option>Other</option></select></div>
+ <div class="form-row"><div class="field"><label>Date</label><input name="date" type="date" required></div><div class="field"><label>Duration (minutes, optional)</label><input name="duration" type="number" min="1" placeholder="10"></div></div>
+ <div class="field"><label>Intention or reflection (optional)</label><textarea name="notes" rows="3" placeholder="An intention, passage, or thought to remember"></textarea></div>
+ <button class="btn primary">Save practice · +15 XP</button></form></div>
+ <div class="card"><div class="section-head"><h2>A gentle reminder</h2></div><p style="font-size:14px;line-height:1.7">Spiritual practices are not a competition. Use this space to keep track of what matters to you, reflect honestly, and make room for consistency without pressure.</p></div></div>
+ <div class="card" style="margin-top:16px"><div class="section-head"><h2>Recent practices</h2></div><div id="spiritualHistory"></div></div>
+</section>
+<section class="page" id="page-calendar">
+ <div class="card"><div class="section-head"><h2>Activity history</h2><span>Recent days</span></div><div id="calendarContent"></div></div>
+</section>
+<section class="page" id="page-statistics">
+ <div class="grid stats"><div class="card"><div class="stat-label">Activities completed</div><div class="stat-value" id="statCompleted">0</div></div><div class="card"><div class="stat-label">Workouts</div><div class="stat-value" id="statWorkouts">0</div></div><div class="card"><div class="stat-label">Chores completed</div><div class="stat-value" id="statChores">0</div></div><div class="card"><div class="stat-label">Spiritual practices</div><div class="stat-value" id="statSpiritual">0</div></div></div>
+ <div class="grid panel-grid"><div class="card"><div class="section-head"><h2>Category breakdown</h2></div><div id="statsBreakdown"></div></div><div class="card"><div class="section-head"><h2>Achievements</h2></div><div id="achievementList"></div></div></div>
+</section>
+<section class="page" id="page-settings">
+ <div class="card form-card"><div class="section-head"><h2>Appearance</h2></div><p class="muted">Choose how Daymark looks on this device.</p><button class="btn" id="settingsTheme">Toggle light / dark theme</button><div style="height:20px"></div><div class="section-head"><h2>Your data</h2></div><p class="muted">Your information stays in this browser. Export a backup to keep a copy or import one to restore it.</p><div class="toolbar"><button class="btn primary" id="exportData">Export backup</button><label class="btn" for="importFile">Import backup</label><input class="hidden" id="importFile" type="file" accept="application/json"></div><p class="muted" style="font-size:12px">Daymark works offline after it has loaded. Clearing browser data may erase your records, so export backups periodically.</p><div style="height:20px"></div><div class="section-head"><h2>Reset</h2></div><button class="btn" id="resetData">Clear all Daymark data</button></div>
+</section>
+</main>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="overview"><span>◫</span>Home</button><button data-page="fitness"><span>↗</span>Fitness</button><button data-page="chores"><span>✓</span>Chores</button><button data-page="spiritual"><span>✧</span>Faith</button><button data-page="calendar"><span>▦</span>History</button><button data-page="statistics"><span>▥</span>Stats</button></nav>
+</div>
+<div class="toast hidden" id="toast"></div>
+<script>
+const KEY='daymark-v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const fresh=()=>({theme:'light',xp:0,logs:[],chores:[],reflection:{},created:new Date().toISOString()});
+let state;try{state={...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{state=fresh()}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(state));render()};
+const toast=msg=>{const t=$('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window._toast);window._toast=setTimeout(()=>t.classList.add('hidden'),2200)};
+const categoryLabel=c=>({fitness:'Fitness',chores:'Chores',spiritual:'Spiritual'}[c]||c);
+const icon=c=>({fitness:'↗',chores:'✓',spiritual:'✧'}[c]||'•');
+const xpFor=c=>({fitness:25,chores:10,spiritual:15}[c]||10);
+const level=Math.floor((Math.sqrt(1+state.xp/25)-1)/2)+1;
+const levelBase=l=>25*(l-1)*l;
+const levelNext=l=>25*l*(l+1);
+function addLog(item){state.logs.push({id:crypto.randomUUID(),...item,created:new Date().toISOString()});state.xp+=item.xp??xpFor(item.category);save();toast('Saved — +' +(item.xp??xpFor(item.category))+' XP')}
+function doneToday(){return state.logs.filter(x=>x.date===today()&&x.category!=='fitness'&&x.completed!==false)}
+function allToday(){return [...state.chores.filter(c=>c.repeat==='daily'||c.repeat==='weekly'||c.repeat==='once'),...state.logs.filter(x=>x.date===today()&&x.category!=='chores')]}
+function streak(){const days=new Set(state.logs.map(x=>x.date));let n=0,d=new Date();while(days.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({overview:'Overview',fitness:'Fitness',chores:'Chores',spiritual:'Spiritual',calendar:'Calendar',statistics:'Statistics',settings:'Settings'})[p];if(p==='settings')$('page-settings').classList.add('active');render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+function render(){document.documentElement.dataset.theme=state.theme;$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('sideDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});$('todayDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});$('themeBtn').textContent=state.theme==='dark'?'☀ Light':'◐ Theme';
+const l=level,base=levelBase(l),next=levelNext(l);$('totalXp').textContent=state.xp+' XP';$('levelName').textContent='Level '+l+' · '+(['','Beginner','Steady','Committed','Consistent','Focused','Dedicated','Resilient','Grounded'][Math.min(l,8)]||'Growing');$('xpText').textContent=(state.xp-base)+' / '+(next-base)+' XP';$('xpProgress').style.width=Math.min(100,(state.xp-base)/(next-base)*100)+'%';$('streak').textContent=streak()+' days';$('workoutCount').textContent=state.logs.filter(x=>x.category==='fitness').length;
+const cats=['fitness','chores','spiritual'];const counts=cats.map(c=>({c,n:state.logs.filter(x=>x.date===today()&&x.category===c).length+(c==='chores'?state.chores.filter(x=>x.doneDate===today()).length:0)}));const total=counts.reduce((a,x)=>a+x.n,0);const completed=counts.reduce((a,x)=>a+x.n,0);$('todayPct').textContent=(total?100:0)+'%';$('todayCount').textContent=total+' activities recorded today';
+$('categoryProgress').innerHTML=cats.map(c=>{let n=state.logs.filter(x=>x.date===today()&&x.category===c).length+(c==='chores'?state.chores.filter(x=>x.doneDate===today()).length:0);return '<div class="category"><div class="cat-icon">'+icon(c)+'</div><div class="cat-main"><strong>'+categoryLabel(c)+'</strong><small>'+n+' recorded today</small><div class="progress" style="margin-top:6px"><i style="width:'+(n?100:0)+'%"></i></div></div><span class="cat-pct">'+(n?'Done':'—')+'</span></div>'}).join('');
+let tasks=state.chores.filter(c=>c.repeat==='daily'||c.repeat==='weekly'||c.repeat==='once').map(c=>({id:c.id,name:c.name,category:'chores',done:c.doneDate===today(),meta:c.repeat+' chore'})).concat(state.logs.filter(x=>x.date===today()).map(x=>({id:x.id,name:x.name,category:x.category,done:true,meta:categoryLabel(x.category)+' · logged'})));
+$('todayTasks').innerHTML=tasks.length?tasks.map(t=>'<div class="task '+(t.done?'completed':'')+'"><button class="check '+(t.done?'done':'')+'" '+(t.done?'disabled':'')+' data-chore="'+(t.category==='chores'?t.id:'')+'">'+(t.done?'✓':'')+'</button><div class="task-copy"><strong>'+esc(t.name)+'</strong><small>'+esc(t.meta)+'</small></div><span class="pill">'+categoryLabel(t.category)+'</span></div>').join(''):'<div class="empty">Nothing logged yet. Add an activity to get started.</div>';
+$('activitySummary').textContent=tasks.length+' items';$('choreDone').textContent=state.chores.filter(c=>c.doneDate===today()).length;$('choreSummary').textContent=state.chores.length+' total';
+$('reflection').value=state.reflection[today()]||'';
+$('workoutHistory').innerHTML=historyHtml('fitness');$('spiritualHistory').innerHTML=historyHtml('spiritual');$('fitnessSessions').textContent=state.logs.filter(x=>x.category==='fitness').length;$('fitnessMinutes').textContent=state.logs.filter(x=>x.category==='fitness').reduce((a,x)=>a+(+x.duration||0),0)+' min';
+$('choreList').innerHTML=state.chores.length?state.chores.map(c=>'<div class="task '+(c.doneDate===today()?'completed':'')+'"><button class="check '+(c.doneDate===today()?'done':'')+'" data-chore="'+c.id+'">'+(c.doneDate===today()?'✓':'')+'</button><div class="task-copy"><strong>'+esc(c.name)+'</strong><small>'+esc(c.repeat)+' · '+esc(c.priority)+' priority</small></div><button class="btn" data-delete="'+c.id+'">Remove</button></div>').join(''):'<div class="empty">No chores yet. Add your first recurring task above.</div>';
+$('calendarContent').innerHTML=Array.from({length:14},(_,i)=>{let d=new Date();d.setDate(d.getDate()-i);let key=d.toISOString().slice(0,10),items=state.logs.filter(x=>x.date===key);return '<div class="task"><div class="cat-icon">'+d.getDate()+'</div><div class="task-copy"><strong>'+d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})+'</strong><small>'+items.length+' logged activities'+(state.reflection[key]?' · reflection saved':'')+'</small></div><span class="pill">'+items.reduce((a,x)=>a+(x.xp||0),0)+' XP</span></div>'}).join('');
+const n=state.logs.length;$('statCompleted').textContent=n;$('statWorkouts').textContent=state.logs.filter(x=>x.category==='fitness').length;$('statChores').textContent=state.chores.filter(x=>x.doneDate).length;$('statSpiritual').textContent=state.logs.filter(x=>x.category==='spiritual').length;
+$('statsBreakdown').innerHTML=cats.map(c=>{let n=state.logs.filter(x=>x.category===c).length+(c==='chores'?state.chores.filter(x=>x.doneDate).length:0);return '<div class="category"><div class="cat-icon">'+icon(c)+'</div><div class="cat-main"><strong>'+categoryLabel(c)+'</strong><small>'+n+' total entries</small><div class="progress" style="margin-top:6px"><i style="width:'+(state.logs.length+state.chores.length?Math.min(100,n/Math.max(1,state.logs.length+state.chores.length)*100):0)+'%"></i></div></div></div>'}).join('');
+const milestones=[['First step','Complete your first activity',state.logs.length>=1,'✦'],['Building momentum','Log 10 activities',state.logs.length>=10,'↗'],['Showing up','Reach a 3-day streak',streak()>=3,'⌁'],['Well-rounded','Log all three categories',cats.every(c=>state.logs.some(x=>x.category===c)),'◇'],['A little more','Earn 250 XP',state.xp>=250,'✧']];
+$('milestones').innerHTML=milestones.slice(0,3).map(a=>'<div class="achievement"><div class="achievement-icon">'+a[3]+'</div><div><strong>'+a[0]+'</strong><small>'+a[1]+' · '+(a[2]?'Unlocked':'In progress')+'</small></div></div>').join('');
+$('achievementList').innerHTML=milestones.map(a=>'<div class="achievement"><div class="achievement-icon">'+a[3]+'</div><div><strong>'+a[0]+'</strong><small>'+a[1]+' · '+(a[2]?'Unlocked':'Locked')+'</small></div></div>').join('');
+}
+function historyHtml(cat){let a=state.logs.filter(x=>x.category===cat).slice().reverse();return a.length?a.map(x=>'<div class="task"><div class="cat-icon">'+icon(cat)+'</div><div class="task-copy"><strong>'+esc(x.name)+'</strong><small>'+esc(x.date)+(x.duration?' · '+x.duration+' min':'')+(x.notes?' · '+esc(x.notes):'')+'</small></div><span class="pill">+'+(x.xp||0)+' XP</span></div>').join(''):'<div class="empty">Your entries will appear here.</div>'}
+$('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save()};$('settingsTheme').onclick=$('themeBtn').onclick;
+$('saveReflection').onclick=()=>{state.reflection[today()]=$('reflection').value;localStorage.setItem(KEY,JSON.stringify(state));toast('Reflection saved')};
+$('quickAdd').onclick=()=>{switchPage('fitness');document.querySelector('#workoutForm input[name=name]').focus()};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{let p=b.dataset.add;switchPage(p);document.querySelector('#'+p+'Form input[name=name]')?.focus()});
+$('workoutForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);addLog({category:'fitness',name:f.get('name'),date:f.get('date')||today(),duration:f.get('duration'),notes:f.get('notes'),xp:25});e.target.reset();e.target.elements.date.value=today()};
+$('spiritualForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);addLog({category:'spiritual',name:f.get('name'),date:f.get('date')||today(),duration:f.get('duration'),notes:f.get('notes'),xp:15});e.target.reset();e.target.elements.date.value=today()};
+$('choreForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);state.chores.push({id:crypto.randomUUID(),name:f.get('name'),repeat:f.get('repeat'),priority:f.get('priority'),doneDate:null});localStorage.setItem(KEY,JSON.stringify(state));e.target.reset();render();toast('Chore added')};
+document.addEventListener('click',e=>{let id=e.target.dataset.chore;if(id){let c=state.chores.find(x=>x.id===id);if(c&&c.doneDate!==today()){c.doneDate=today();state.xp+=10;save();toast('Chore completed · +10 XP')}}let del=e.target.dataset.delete;if(del){state.chores=state.chores.filter(x=>x.id!==del);save();toast('Chore removed')}});
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daymark-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.logs)||!Array.isArray(data.chores))throw Error();state={...fresh(),...data};save();toast('Backup restored')}catch{toast('That backup file is not valid')}e.target.value=''};
+$('resetData').onclick=()=>{if(confirm('Clear all Daymark data from this browser? This cannot be undone. Export a backup first if you want to keep it.')){state=fresh();save();toast('Daymark data cleared')}};
+['workoutForm','spiritualForm'].forEach(id=>{const el=$(id);el.elements.date.value=today()});
+render();
+</script>
+</body></html>
