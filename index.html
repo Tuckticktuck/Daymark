@@ -115,6 +115,19 @@ svg{shape-rendering:crispEdges;stroke-width:2}
  .mobile-nav button{border-radius:2px!important}
 }
 
+
+/* Keep native date controls contained on narrow mobile screens (especially iOS Safari) */
+.form-card,.form,.form-row,.field{min-width:0;max-width:100%}
+.field input[type="date"]{
+ display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+ inline-size:100%;padding-inline:10px;font-size:16px;
+ -webkit-appearance:none;appearance:none;
+}
+.field input[type="date"]::-webkit-date-and-time-value{min-width:0;text-align:center}
+@media(max-width:620px){
+ .field input[type="date"]{width:100%;max-width:100%;font-size:16px;padding-inline:8px}
+}
+
 </style>
 </head>
 <body>
