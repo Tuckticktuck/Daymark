@@ -129,6 +129,28 @@ svg{shape-rendering:crispEdges;stroke-width:2}
 
 #plannerItems .task{padding:8px 4px}#page-routines .task{align-items:flex-start}
 #dashboardOptions label{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text)}#dashboardOptions input{accent-color:var(--green);width:17px;height:17px}
+
+/* Compact mobile bottom navigation */
+@media(max-width:620px){
+ .mobile-nav{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-auto-rows:36px;
+  row-gap:2px;
+  padding:4px 7px calc(4px + env(safe-area-inset-bottom));
+  border-top-width:1px;
+ }
+ .mobile-nav button{
+  min-height:0;
+  padding:2px 0;
+  gap:1px;
+  font-size:9px;
+  line-height:1.05;
+ }
+ .mobile-nav button span{font-size:15px;line-height:1}
+ .mobile-nav svg{width:16px;height:16px}
+ .main{padding-bottom:112px}
+}
+
 </style>
 </head>
 <body>
