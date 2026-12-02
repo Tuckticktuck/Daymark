@@ -151,6 +151,20 @@ svg{shape-rendering:crispEdges;stroke-width:2}
  .main{padding-bottom:112px}
 }
 
+
+.mobile-more{display:none}
+@media(max-width:620px){
+ .mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:44px;padding:4px 7px calc(4px + env(safe-area-inset-bottom));}
+ .mobile-nav button{font-size:9px;gap:2px}
+ .mobile-nav button span{font-size:15px}
+ .mobile-nav svg{width:16px;height:16px}
+ .mobile-more{display:grid;position:fixed;z-index:8;bottom:calc(58px + env(safe-area-inset-bottom));right:10px;width:min(190px,60vw);padding:7px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 30px #0005;grid-template-columns:1fr;gap:3px}
+ .mobile-more.hidden{display:none}
+ .mobile-more button{background:transparent;color:var(--text);border:0;text-align:left;padding:10px 12px;font:600 12px inherit;border-radius:3px}
+ .mobile-more button:active,.mobile-more button:hover{background:var(--green2);color:var(--green)}
+ .main{padding-bottom:92px}
+}
+
 </style>
 </head>
 <body>
@@ -248,7 +262,16 @@ svg{shape-rendering:crispEdges;stroke-width:2}
  <div class="card form-card"><div class="section-head"><h2>Dashboard layout</h2></div><p class="muted">Choose which overview statistics you want to see.</p><div id="dashboardOptions" class="form"><label><input type="checkbox" data-widget="progress" checked> Today’s progress</label><label><input type="checkbox" data-widget="xp" checked> Experience and level</label><label><input type="checkbox" data-widget="streak" checked> Current streak</label><label><input type="checkbox" data-widget="workouts" checked> Workouts logged</label></div><div style="height:22px"></div><div class="section-head"><h2>Appearance</h2></div><p class="muted">Choose how Daymark looks on this device.</p><button class="btn" id="settingsTheme">Toggle light / dark theme</button><div style="height:20px"></div><div class="section-head"><h2>Your data</h2></div><p class="muted">Your information stays in this browser. Export a backup to keep a copy or import one to restore it.</p><div class="toolbar"><button class="btn primary" id="exportData">Export backup</button><label class="btn" for="importFile">Import backup</label><input class="hidden" id="importFile" type="file" accept="application/json"></div><p class="muted" style="font-size:12px">Daymark works offline after it has loaded. Clearing browser data may erase your records, so export backups periodically.</p><div style="height:20px"></div><div class="section-head"><h2>Reset</h2></div><button class="btn" id="resetData">Clear all Daymark data</button></div>
 </section>
 </main>
-<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="overview"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span>Home</button><button data-page="fitness"><span><svg viewBox="0 0 24 24"><path d="M6 9v6M3.5 10v4M18 9v6m2.5-5v4M6 12h12M9 8v8m6-8v8"/></svg></span>Fitness</button><button data-page="chores"><span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span>Chores</button><button data-page="routines"><span><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg></span>Routines</button><button data-page="habits"><span><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="7"/><path d="m9 12 2 2 4-4"/></svg></span>Habits</button><button data-page="spiritual"><span><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h10M5 12h14"/><path d="M7 21h10"/></svg></span>Faith</button><button data-page="calendar"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3m-3 3h3m3-3h3"/></svg></span>History</button><button data-page="statistics"><span><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7M2 20h20"/></svg></span>Stats</button><button data-page="settings"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13.5a7 7 0 0 0 0-3l2-1.5-2-3.4-2.4 1a7 7 0 0 0-2.6-1.5L13.5 3h-3L10 5.1a7 7 0 0 0-2.6 1.5l-2.4-1-2 3.4L5 10.5a7 7 0 0 0 0 3l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 2.6 1.5l.5 2.1h3l.5-2.1a7 7 0 0 0 2.6-1.5l2.4 1 2-3.4z"/></svg></span>Settings</button></nav>
+<nav class="mobile-nav" id="mobileNav">
+<button class="active" data-page="overview"><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="5"/><rect x="13" y="10" width="8" height="11"/><rect x="3" y="13" width="8" height="8"/></svg></span>Home</button>
+<button data-page="fitness"><span><svg viewBox="0 0 24 24"><path d="M6 9v6M3 10v4M18 9v6m3-5v4M6 12h12"/></svg></span>Fitness</button>
+<button data-page="habits"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></svg></span>Habits</button>
+<button data-page="spiritual"><span><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8h10M5 12h14"/></svg></span>Faith</button>
+<button type="button" id="moreNavBtn" aria-expanded="false"><span><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>More</button>
+</nav>
+<div class="mobile-more hidden" id="mobileMore" aria-label="More navigation">
+<button data-page="chores">Chores</button><button data-page="routines">Routines</button><button data-page="calendar">History</button><button data-page="statistics">Statistics</button><button data-page="settings">Settings</button>
+</div>
 </div>
 <div class="toast hidden" id="toast"></div>
 <script>
@@ -274,8 +297,11 @@ function addLog(item){state.logs.push({id:crypto.randomUUID(),...item,created:ne
 function doneToday(){return state.logs.filter(x=>x.date===today()&&x.category!=='fitness'&&x.completed!==false)}
 function allToday(){return [...state.chores.filter(c=>c.repeat==='daily'||c.repeat==='weekly'||c.repeat==='once'),...state.logs.filter(x=>x.date===today()&&x.category!=='chores')]}
 function streak(){const days=new Set(state.logs.map(x=>x.date));let n=0,d=new Date();while(days.has(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
-function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({overview:'Overview',fitness:'Fitness',chores:'Chores',habits:'Habits',routines:'Routines',spiritual:'Spiritual',calendar:'Calendar',statistics:'Statistics',habits:'Habits',settings:'Settings'})[p];render()}
+function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));$('pageTitle').textContent=({overview:'Overview',fitness:'Fitness',chores:'Chores',habits:'Habits',routines:'Routines',spiritual:'Spiritual',calendar:'Calendar',statistics:'Statistics',habits:'Habits',routines:'Routines',settings:'Settings'})[p];render()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+$('moreNavBtn').addEventListener('click',()=>{const open=$('mobileMore').classList.toggle('hidden')===false;$('moreNavBtn').setAttribute('aria-expanded',String(open))});
+$('mobileMore').querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{$('mobileMore').classList.add('hidden');$('moreNavBtn').setAttribute('aria-expanded','false')}));
+
 function render(){document.documentElement.dataset.theme=state.theme;const themeMeta=document.querySelector('meta[name="theme-color"]');if(themeMeta)themeMeta.content=state.theme==='dark'?'#000000':'#f4f7f5';$('dateLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();$('sideDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});$('todayDate').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});$('themeText').textContent=state.theme==='dark'?'Light mode':'Dark mode';$('themeIcon').innerHTML=state.theme==='dark'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
 document.querySelectorAll('.stats .card').forEach((el,i)=>el.classList.toggle('hidden',(state.dashboardHidden||[]).includes(['progress','xp','streak','workouts'][i])));document.querySelectorAll('#dashboardOptions [data-widget]').forEach(x=>x.checked=!(state.dashboardHidden||[]).includes(x.dataset.widget));const l=level,base=levelBase(l),next=levelNext(l);$('totalXp').textContent=state.xp+' XP';$('levelName').textContent='Level '+l+' · '+(['','Beginner','Steady','Committed','Consistent','Focused','Dedicated','Resilient','Grounded'][Math.min(l,8)]||'Growing');$('xpText').textContent=(state.xp-base)+' / '+(next-base)+' XP';$('xpProgress').style.width=Math.min(100,(state.xp-base)/(next-base)*100)+'%';$('streak').textContent=streak()+' days';$('workoutCount').textContent=state.logs.filter(x=>x.category==='fitness').length;
 const cats=['fitness','chores','spiritual'];const counts=cats.map(c=>({c,n:state.logs.filter(x=>x.date===today()&&x.category===c).length+(c==='chores'?state.chores.filter(x=>x.doneDate===today()).length:0)}));const logged=state.logs.filter(x=>x.date===today()).length;const due=state.chores.filter(x=>x.repeat==='daily'||x.repeat==='weekly'||x.repeat==='once').length+state.habits.length;const doneChores=state.chores.filter(x=>x.doneDate===today()).length;const doneHabits=state.habits.filter(h=>habitDone(h)).length;const total=logged+due;const completed=logged+doneChores+doneHabits;$('todayPct').textContent=(total?Math.round(completed/total*100):0)+'%';$('todayCount').textContent=completed+' of '+total+' activities complete';
